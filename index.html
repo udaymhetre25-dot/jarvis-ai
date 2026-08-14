@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JARVIS AI Assistant</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at center, #102040, #02050b 70%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .jarvis {
+      width: 92%;
+      max-width: 500px;
+      text-align: center;
+      padding: 25px;
+    }
+
+    h1 {
+      font-size: 42px;
+      letter-spacing: 6px;
+      color: #00d9ff;
+      text-shadow: 0 0 20px #00d9ff;
+      margin-bottom: 5px;
+    }
+
+    .status {
+      color: #7eeeff;
+      margin-bottom: 25px;
+    }
+
+    .arc {
+      width: 190px;
+      height: 190px;
+      margin: 20px auto;
+      border: 5px solid #00d9ff;
+      border-radius: 50%;
+      box-shadow:
+        0 0 20px #00d9ff,
+        inset 0 0 25px #00d9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: pulse 2s infinite;
+    }
+
+    .core {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #00d9ff;
+      box-shadow: 0 0 35px #00d9ff;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    .output {
+      min-height: 80px;
+      margin: 20px 0;
+      padding: 18px;
+      border: 1px solid #00d9ff;
+      border-radius: 15px;
+      background: rgba(0, 20, 40, 0.7);
+      box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+      line-height: 1.5;
+    }
+
+    .mic {
+      width: 75px;
+      height: 75px;
+      border: none;
+      border-radius: 50%;
+      background: #00d9ff;
+      color: #001018;
+      font-size: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 25px #00d9ff;
+    }
+
+    .mic:active {
+      transform: scale(0.92);
+    }
+
+    input {
+      width: 75%;
+      padding: 14px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: 1px solid #00d9ff;
+      background: #06111d;
+      color: white;
+      outline: none;
+    }
+
+    .send {
+      padding: 14px 18px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 10px;
+      background: #00d9ff;
+      cursor: pointer;
+    }
+
+    .small {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #6d91a0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="jarvis">
+
+    <h1>JARVIS</h1>
+
+    <div class="status" id="status">
+      SYSTEM ONLINE
+    </div>
+
+    <div class="arc">
+      <div class="core"></div>
+    </div>
+
+    <div class="output" id="output">
+      Hello. I am JARVIS. How can I help you?
+    </div>
+
+    <button class="mic" onclick="startListening()">🎙️</button>
+
+    <div>
+      <input
+        id="textInput"
+        type="text"
+        placeholder="Type a command..."
+        onkeydown="if(event.key==='Enter') sendText()"
+      >
+
+      <button class="send" onclick="sendText()">Send</button>
+    </div>
+
+    <div class="small">
+      JARVIS AI V1 • Voice Assistant
+    </div>
+
+  </div>
+
+<script>
+
+  const output = document.getElementById("output");
+  const statusText = document.getElementById("status");
+
+  function speak(text) {
+
+    if ("speechSynthesis" in window) {
+
+      window.speechSynthesis.cancel();
+
+      const speech = new SpeechSynthesisUtterance(text);
+
+      speech.lang = "en-IN";
+      speech.rate = 0.95;
+      speech.pitch = 1;
+
+      window.speechSynthesis.speak(speech);
+    }
+  }
+
+
+  function showResponse(text) {
+
+    output.innerText = text;
+    speak(text);
+  }
+
+
+  function processCommand(command) {
+
+    command = command.toLowerCase().trim();
+
+    if (command.includes("hello") ||
+        command.includes("hi") ||
+        command.includes("hey")) {
+
+      showResponse(
+        "Hello. I am JARVIS, your personal AI assistant."
+      );
+
+    }
+
+    else if (command.includes("your name")) {
+
+      showResponse(
+        "My name is JARVIS. Just A Rather Very Intelligent System."
+      );
+
+    }
+
+    else if (command.includes("time")) {
+
+      const time = new Date().toLocaleTimeString();
+
+      showResponse(
+        "The current time is " + time
+      );
+
+    }
+
+    else if (command.includes("date")) {
+
+      const date = new Date().toLocaleDateString();
+
+      showResponse(
+        "Today's date is " + date
+      );
+
+    }
+
+    else if (command.includes("who are you")) {
+
+      showResponse(
+        "I am JARVIS, your digital assistant."
+      );
+
+    }
+
+    else if (command.includes("thank")) {
+
+      showResponse(
+        "You're welcome. Always ready."
+      );
+
+    }
+
+    else if (command.includes("open youtube")) {
+
+      showResponse("Opening YouTube.");
+
+      setTimeout(() => {
+        window.open("https://www.youtube.com", "_blank");
+      }, 1000);
+
+    }
+
+    else if (command.includes("open google")) {
+
+      showResponse("Opening Google.");
+
+      setTimeout(() => {
+        window.open("https://www.google.com", "_blank");
+      }, 1000);
+
+    }
+
+    else {
+
+      showResponse(
+        "I heard you say: " + command +
+        ". My advanced AI brain will be connected in JARVIS V2."
+      );
+
+    }
+  }
+
+
+  function sendText() {
+
+    const input = document.getElementById("textInput");
+    const command = input.value;
+
+    if (command.trim() === "") return;
+
+    processCommand(command);
+
+    input.value = "";
+  }
+
+
+  function startListening() {
+
+    const SpeechRecognition =
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+      showResponse(
+        "Sorry. Voice recognition is not supported in this browser."
+      );
+
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    statusText.innerText = "LISTENING...";
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+
+      const command =
+        event.results[0][0].transcript;
+
+      statusText.innerText = "PROCESSING...";
+
+      processCommand(command);
+
+      setTimeout(() => {
+        statusText.innerText = "SYSTEM ONLINE";
+      }, 1000);
+    };
+
+    recognition.onerror = function() {
+
+      statusText.innerText = "SYSTEM ONLINE";
+
+      showResponse(
+        "I could not hear you. Please try again."
+      );
+    };
+
+    recognition.onend = function() {
+
+      statusText.innerText = "SYSTEM ONLINE";
+    };
+  }
+
+</script>
+
+</body>
+</html>
